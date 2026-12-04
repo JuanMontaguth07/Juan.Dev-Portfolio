@@ -372,7 +372,8 @@ body {
   position: absolute;
   border-radius: 9999px;
   filter: blur(90px);
-  will-change: transform, opacity;
+  /* Static on purpose: animating these blurred layers forced the cards'
+     backdrop blur to recompute every frame (~45 fps instead of 60). */
 }
 
 /* Night sky only: the blobs are sized in vw, so on a wide monitor they grew
@@ -396,7 +397,6 @@ body {
   width: 55vw;
   height: 55vw;
   background: var(--nebula-a);
-  animation: nebula-drift-a 28s ease-in-out infinite;
 }
 
 .nebula-b {
@@ -405,7 +405,6 @@ body {
   width: 48vw;
   height: 48vw;
   background: var(--nebula-b);
-  animation: nebula-drift-b 34s ease-in-out infinite;
 }
 
 .nebula-c {
@@ -414,11 +413,10 @@ body {
   width: 50vw;
   height: 50vw;
   background: var(--nebula-c);
-  animation: nebula-drift-c 24s ease-in-out infinite;
 }
 
 /* A warm, distant "galactic core" glow — smaller and brighter than the
-   other nebulae, breathing slowly for a sense of a live, deep sky. */
+   other nebulae. */
 .nebula-core {
   top: 30%;
   left: 62%;
@@ -426,7 +424,6 @@ body {
   height: 26vw;
   background: var(--nebula-core);
   filter: blur(70px);
-  animation: nebula-pulse 12s ease-in-out infinite;
 }
 
 .galaxy-vignette {
@@ -506,57 +503,6 @@ body {
     radial-gradient(circle 2.5px at 95% 40%, #fef08a, transparent 65%),
     linear-gradient(180deg, rgba(134, 197, 112, 0.92), rgba(82, 150, 75, 0.96));
   box-shadow: inset 0 3px 0 rgba(255, 244, 214, 0.35);
-}
-
-@keyframes nebula-drift-a {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(5%, 6%) scale(1.1);
-  }
-}
-
-@keyframes nebula-drift-b {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(-6%, 5%) scale(1.06);
-  }
-}
-
-@keyframes nebula-drift-c {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(4%, -5%) scale(1.08);
-  }
-}
-
-@keyframes nebula-pulse {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.85;
-  }
-  50% {
-    transform: scale(1.18);
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nebula-a,
-  .nebula-b,
-  .nebula-c,
-  .nebula-core {
-    animation: none;
-  }
 }
 
 /* "Baked ray-tracing" for the meadow: the sun is upper-right, so every hill
