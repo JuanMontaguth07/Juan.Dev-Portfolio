@@ -2,7 +2,7 @@ import { ArrowRight, Lock } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import type { Project } from "@/data/projects";
+import { privateKind, type Project } from "@/data/projects";
 import { ProjectStatusBadge } from "@/components/project-status-badge";
 import { cn, glassCard } from "@/lib/utils";
 
@@ -11,6 +11,7 @@ export function ProjectCard({ project }: { project: Project }) {
   const tp = useTranslations("ProjectData");
   const title = tp(`${project.messageKey}.title`);
   const description = tp(`${project.messageKey}.description`);
+  const kind = privateKind(project);
   const tags = tp.has(`${project.messageKey}.tags`)
     ? (tp.raw(`${project.messageKey}.tags`) as string[])
     : project.tags;
@@ -57,10 +58,10 @@ export function ProjectCard({ project }: { project: Project }) {
           </h3>
           <div className="flex shrink-0 flex-col items-end gap-1.5">
             <ProjectStatusBadge status={project.status} />
-            {(project.personal || project.company) && (
+            {kind && (
               <span className="inline-flex items-center gap-1 rounded-full border border-black/10 bg-black/5 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-slate-600 uppercase dark:border-white/10 dark:bg-white/5 dark:text-zinc-300">
                 <Lock className="h-3 w-3" />
-                {t(project.company ? "companyBadge" : "personalBadge")}
+                {t(`${kind}Badge`)}
               </span>
             )}
           </div>

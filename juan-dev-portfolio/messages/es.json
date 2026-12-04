@@ -38,6 +38,12 @@
         "title": "Desarrollador Full Stack · Kova Studio",
         "org": "Equipo de 3 · Desarrollo propio",
         "description": "E-commerce de hardware en producción: catálogo, configurador «Arma tu PC», carrito, checkout y panel de administración, con Next.js, TypeScript y Supabase."
+      },
+      {
+        "period": "Desde julio 2026",
+        "title": "Desarrollador Full Stack · D.L.O. SAS",
+        "org": "Primer empleo · Distribuidor de lubricantes",
+        "description": "Desarrollé la integración Chevron · Reportes Exata: extrae ventas, compras e inventario del ERP y los envía a diario de forma automática por API REST, validada al 100 % y con más de 105.000 registros enviados."
       }
     ],
     "languages": [
@@ -295,6 +301,8 @@
     "personalNote": "Este es un proyecto personal para mi propio uso, no algo pensado para mostrar como producto comercial — por eso no tiene enlaces a repositorio o demo pública.",
     "companyBadge": "Proyecto privado · Empresa",
     "companyNote": "Software interno desarrollado para una empresa: el código y los datos son confidenciales, por eso no hay repositorio ni demo pública.",
+    "productBadge": "Producto propio · Código privado",
+    "productNote": "Software comercial que distribuyo con licencia a cada negocio: el código es privado, por eso no hay repositorio ni demo pública.",
     "status": {
       "mvp": "MVP",
       "finished": "Terminado",
@@ -303,6 +311,23 @@
     }
   },
   "ProjectData": {
+    "kovaStock": {
+      "title": "Kova Stock — Inventario para bodegas",
+      "description": "Sistema de inventario web para negocios pequeños que funciona en la red local de la bodega, sin depender de internet, y se conecta con el sistema de caja (POS) que ya usa el negocio.",
+      "tagline": "Lo diseñé, desarrollé y despliego yo solo, desde la base de datos hasta el instalador.",
+      "whatIBuilt": [
+        "Productos, categorías y proveedores con búsqueda, paginación y exportación a CSV",
+        "Entradas, salidas y ajustes por conteo físico, cada uno en un documento con número consecutivo",
+        "Kardex que no se puede editar ni borrar, protegido con triggers en la base de datos",
+        "Costo por promedio ponderado y alertas de stock (agotado, bajo y sobre stock) que se actualizan solas",
+        "Reportes de inventario valorizado, movimientos y productos sin movimiento, con CSV e impresión",
+        "Tres roles (administrador, bodeguero y vendedor) con permisos validados en el servidor",
+        "API para el POS con tokens propios y ventas idempotentes: un reintento nunca descuenta dos veces",
+        "Panel de Windows en C# (WinForms) que instala en un paso y controla servicios, respaldos diarios a Google Drive y actualizaciones"
+      ],
+      "participation": "Proyecto propio, de punta a punta: backend en PHP 8 sin frameworks con API JSON y MySQL 8 (PDO), SPA en JavaScript puro con Tailwind CSS, panel e instalador en C# y distribución por cliente con GitHub.",
+      "demonstrates": "Que puedo construir software confiable para un negocio real: transacciones con bloqueo de filas en orden fijo para evitar choques, actualizaciones que respaldan y se revierten solas si algo falla (probadas con ventas simuladas cada 250 ms sin perder ninguna) y seguridad con contraseñas cifradas, CSRF, CSP estricta y tokens guardados solo como hash."
+    },
     "chevronExata": {
       "title": "Integración Chevron · Reportes Exata",
       "description": "Aplicación web interna para D.L.O. SAS, distribuidor de lubricantes, que extrae ventas, compras e inventario del ERP, los convierte al formato que exige la plataforma Exata (integración con Chevron) y los envía por su API REST, con validación, corrección automática de errores y envío diario automático.",

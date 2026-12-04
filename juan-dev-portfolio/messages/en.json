@@ -38,6 +38,12 @@
         "title": "Full-Stack Developer · Kova Studio",
         "org": "Team of 3 · Sole developer",
         "description": "A hardware e-commerce store live in production: catalog, “Build your PC” configurator, cart, checkout and admin panel, built with Next.js, TypeScript and Supabase."
+      },
+      {
+        "period": "Since July 2026",
+        "title": "Full-Stack Developer · D.L.O. SAS",
+        "org": "First job · Lubricants distributor",
+        "description": "I built the Chevron · Exata Reports integration: it pulls sales, purchases and inventory from the ERP and uploads them automatically every day through a REST API, 100% reconciled with more than 105,000 records sent."
       }
     ],
     "languages": [
@@ -295,6 +301,8 @@
     "personalNote": "This is a personal project for my own use, not something meant to be shown as a commercial product — that's why it has no repository or public demo links.",
     "companyBadge": "Private project · Company",
     "companyNote": "Internal software built for a company: the code and data are confidential, so there is no public repository or demo.",
+    "productBadge": "Own product · Private code",
+    "productNote": "Commercial software I license to each business: the code is private, so there is no public repository or demo.",
     "status": {
       "mvp": "MVP",
       "finished": "Finished",
@@ -303,6 +311,23 @@
     }
   },
   "ProjectData": {
+    "kovaStock": {
+      "title": "Kova Stock — Warehouse inventory",
+      "description": "Web inventory system for small businesses that runs on the warehouse's local network, without depending on the internet, and connects to the point-of-sale (POS) system the business already uses.",
+      "tagline": "I designed, built and deploy it on my own, from the database to the installer.",
+      "whatIBuilt": [
+        "Products, categories and suppliers with search, pagination and CSV export",
+        "Stock entries, exits and physical-count adjustments, each one recorded in a sequentially numbered document",
+        "A stock ledger (kardex) that can't be edited or deleted, protected by database triggers",
+        "Weighted average costing and stock alerts (out of stock, low, overstock) that refresh on their own",
+        "Valued inventory, movement and dead-stock reports, with CSV export and printing",
+        "Three roles (admin, warehouse keeper and seller) with permissions checked on the server",
+        "POS API with its own tokens and idempotent sales: a retry never deducts stock twice",
+        "Windows panel in C# (WinForms) that installs in one step and manages services, daily Google Drive backups and updates"
+      ],
+      "participation": "My own product, end to end: framework-free PHP 8 backend with a JSON API and MySQL 8 (PDO), vanilla JavaScript SPA with Tailwind CSS, C# panel and installer, and per-client distribution through GitHub.",
+      "demonstrates": "That I can build reliable software for a real business: transactions that lock rows in a fixed order to avoid deadlocks, updates that back up and roll back on their own if anything fails (tested with simulated sales every 250 ms without losing one) and security with hashed passwords, CSRF protection, a strict CSP and tokens stored only as hashes."
+    },
     "chevronExata": {
       "title": "Chevron Integration · Exata Reports",
       "description": "Internal web app for D.L.O. SAS, a lubricants distributor, that pulls sales, purchases and inventory from the ERP, converts them into the format required by the Exata platform (Chevron integration) and sends them through its REST API, with validation, automatic error correction and an automatic daily upload.",

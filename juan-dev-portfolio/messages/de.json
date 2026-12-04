@@ -38,6 +38,12 @@
         "title": "Full-Stack-Entwickler · Kova Studio",
         "org": "3er-Team · Alleiniger Entwickler",
         "description": "Ein Hardware-Onlineshop live in Produktion: Katalog, „Stell deinen PC zusammen“-Konfigurator, Warenkorb, Checkout und Admin-Bereich, gebaut mit Next.js, TypeScript und Supabase."
+      },
+      {
+        "period": "Seit Juli 2026",
+        "title": "Full-Stack-Entwickler · D.L.O. SAS",
+        "org": "Erste Anstellung · Schmierstoffhändler",
+        "description": "Ich habe die Integration Chevron · Exata-Berichte entwickelt: Sie liest Verkäufe, Einkäufe und Bestand aus dem ERP und sendet sie täglich automatisch über eine REST-API, zu 100 % abgeglichen und mit über 105.000 gesendeten Datensätzen."
       }
     ],
     "languages": [
@@ -295,6 +301,8 @@
     "personalNote": "Das ist ein persönliches Projekt für den eigenen Gebrauch, nicht gedacht, um als kommerzielles Produkt gezeigt zu werden — deshalb gibt es keine Links zu Repository oder öffentlicher Demo.",
     "companyBadge": "Privates Projekt · Unternehmen",
     "companyNote": "Interne Software für ein Unternehmen: Code und Daten sind vertraulich, daher gibt es kein öffentliches Repository und keine Demo.",
+    "productBadge": "Eigenes Produkt · Privater Code",
+    "productNote": "Kommerzielle Software, die ich an jedes Unternehmen lizenziere: Der Code ist privat, daher gibt es kein öffentliches Repository und keine Demo.",
     "status": {
       "mvp": "MVP",
       "finished": "Fertig",
@@ -303,6 +311,23 @@
     }
   },
   "ProjectData": {
+    "kovaStock": {
+      "title": "Kova Stock — Lagerverwaltung",
+      "description": "Web-Lagerverwaltung für kleine Unternehmen, die im lokalen Netz des Lagers läuft, ohne vom Internet abzuhängen, und sich mit dem Kassensystem (POS) verbindet, das das Geschäft bereits nutzt.",
+      "tagline": "Ich habe es allein entworfen, entwickelt und ausgeliefert, von der Datenbank bis zum Installer.",
+      "whatIBuilt": [
+        "Produkte, Kategorien und Lieferanten mit Suche, Paginierung und CSV-Export",
+        "Wareneingänge, -ausgänge und Inventurkorrekturen, jeweils als Beleg mit fortlaufender Nummer",
+        "Ein Lagerbuch (Kardex), das weder bearbeitet noch gelöscht werden kann, geschützt durch Datenbank-Trigger",
+        "Gleitender Durchschnittspreis und Bestandswarnungen (ausverkauft, niedrig, Überbestand), die sich selbst aktualisieren",
+        "Berichte zu bewertetem Bestand, Bewegungen und Ladenhütern, mit CSV-Export und Druck",
+        "Drei Rollen (Administrator, Lagerist und Verkäufer) mit serverseitig geprüften Berechtigungen",
+        "POS-API mit eigenen Tokens und idempotenten Verkäufen: Ein erneuter Versuch bucht nie doppelt ab",
+        "Windows-Panel in C# (WinForms), das in einem Schritt installiert und Dienste, tägliche Backups in Google Drive und Updates steuert"
+      ],
+      "participation": "Eigenes Produkt, von Anfang bis Ende: PHP-8-Backend ohne Frameworks mit JSON-API und MySQL 8 (PDO), SPA in reinem JavaScript mit Tailwind CSS, Panel und Installer in C# sowie Verteilung pro Kunde über GitHub.",
+      "demonstrates": "Dass ich zuverlässige Software für ein echtes Geschäft bauen kann: Transaktionen, die Zeilen in fester Reihenfolge sperren, um Deadlocks zu vermeiden, Updates, die sichern und sich bei einem Fehler selbst zurücksetzen (getestet mit simulierten Verkäufen alle 250 ms, ohne einen zu verlieren), und Sicherheit mit gehashten Passwörtern, CSRF-Schutz, strenger CSP und Tokens, die nur als Hash gespeichert werden."
+    },
     "chevronExata": {
       "title": "Chevron-Integration · Exata-Berichte",
       "description": "Interne Web-App für D.L.O. SAS, einen Schmierstoffhändler, die Verkäufe, Einkäufe und Bestand aus dem ERP ausliest, in das von der Plattform Exata (Chevron-Integration) verlangte Format umwandelt und über deren REST-API sendet, mit Validierung, automatischer Fehlerkorrektur und täglichem automatischem Versand.",

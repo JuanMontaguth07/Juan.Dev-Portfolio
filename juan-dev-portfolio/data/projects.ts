@@ -51,7 +51,16 @@ export type Project = {
    * badge and no repo, demo or real data (code and client data are confidential).
    */
   company?: boolean;
+  /**
+   * The owner's own commercial product, licensed per client: private code,
+   * shown with an "own product · private code" badge and no repo or demo.
+   */
+  product?: boolean;
 };
+
+/** Which private badge/note a project gets (a Projects message-key prefix), if any. */
+export const privateKind = (p: Project) =>
+  p.company ? "company" : p.product ? "product" : p.personal ? "personal" : null;
 
 /**
  * This portfolio site itself — the only project with real, measured
@@ -202,10 +211,26 @@ const chevronExata: Project = {
   company: true,
 };
 
+/** Inventory system for small warehouses; private repo distributed per client. */
+const kovaStock: Project = {
+  slug: "kova-stock",
+  messageKey: "kovaStock",
+  href: "/projects/kova-stock",
+  categories: ["tools", "fullstack"],
+  tags: ["PHP 8", "MySQL 8", "JavaScript", "Tailwind CSS", "C# · WinForms"],
+  gradient: "from-teal-500/45 via-emerald-600/25 to-slate-950",
+  status: "finished",
+  // Empty demo install: no real business data on screen.
+  image: "/images/projects/kova-stock.png",
+  collaboration: "solo",
+  product: true,
+};
+
 export const projects: Project[] = [
   featuredProject,
   hardwareStore,
   chevronExata,
+  kovaStock,
   sayfer,
   weatherApp,
   personalFinance,
