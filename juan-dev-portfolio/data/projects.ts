@@ -46,6 +46,11 @@ export type Project = {
    * links, even if a private repo exists.
    */
   personal?: boolean;
+  /**
+   * Internal software built for an employer: shown with a "private · company"
+   * badge and no repo, demo or real data (code and client data are confidential).
+   */
+  company?: boolean;
 };
 
 /**
@@ -184,9 +189,23 @@ const legalResearch: Project = {
   status: "proposal",
 };
 
+/** In production at D.L.O. SAS. Confidential: no code, servers, NIT or client data. */
+const chevronExata: Project = {
+  slug: "chevron-exata-integration",
+  messageKey: "chevronExata",
+  href: "/projects/chevron-exata-integration",
+  categories: ["tools", "fullstack"],
+  tags: ["PHP 8.3", "Firebird", "REST API", "JavaScript", "JSON"],
+  gradient: "from-indigo-500/45 via-violet-600/25 to-slate-950",
+  status: "finished",
+  collaboration: "solo",
+  company: true,
+};
+
 export const projects: Project[] = [
   featuredProject,
   hardwareStore,
+  chevronExata,
   sayfer,
   weatherApp,
   personalFinance,

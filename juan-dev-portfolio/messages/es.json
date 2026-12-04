@@ -79,6 +79,7 @@
     "description": "Construyo aplicaciones web y sistemas de gestión con JavaScript, TypeScript, Next.js y bases de datos, y trabajo con agentes de IA para convertir una idea en algo que funcione, más rápido. Estudio Análisis y Desarrollo de Software en el SENA y aprendo construyendo proyectos reales.",
     "ctaProjects": "Ver mis proyectos",
     "ctaCv": "Descargar CV",
+    "cvFile": "/cv.pdf",
     "ctaEmailLabel": "Enviar correo",
     "availableFreelance": "Disponible como freelancer",
     "workingContract": "Trabajando bajo contrato",
@@ -292,6 +293,8 @@
     "noResults": "Todavía no tengo un proyecto publicado en esta categoría.",
     "personalBadge": "Proyecto personal",
     "personalNote": "Este es un proyecto personal para mi propio uso, no algo pensado para mostrar como producto comercial — por eso no tiene enlaces a repositorio o demo pública.",
+    "companyBadge": "Proyecto privado · Empresa",
+    "companyNote": "Software interno desarrollado para una empresa: el código y los datos son confidenciales, por eso no hay repositorio ni demo pública.",
     "status": {
       "mvp": "MVP",
       "finished": "Terminado",
@@ -300,6 +303,22 @@
     }
   },
   "ProjectData": {
+    "chevronExata": {
+      "title": "Integración Chevron · Reportes Exata",
+      "description": "Aplicación web interna para D.L.O. SAS, distribuidor de lubricantes, que extrae ventas, compras e inventario del ERP, los convierte al formato que exige la plataforma Exata (integración con Chevron) y los envía por su API REST, con validación, corrección automática de errores y envío diario automático.",
+      "tagline": "De un reporte manual a una integración automática diaria, validada al 100 % con Exata.",
+      "status": "Terminado · En producción",
+      "whatIBuilt": [
+        "Panel con inicio de sesión usando las credenciales de la API, con sesión cifrada (AES-256-GCM) y sin guardar la contraseña en disco",
+        "Generación de archivos desde el ERP (TNS sobre Firebird) con progreso en vivo (streaming NDJSON) y numeración de facturas que nunca se repite",
+        "Envío por lotes con reintentos y continuidad: si se corta, sigue donde iba, y corrige solo los errores de datos según la respuesta de la API",
+        "Envío diario automático a una hora configurable, con una ventana de 7 días que recupera los envíos fallidos y detecta documentos registrados tarde",
+        "Conciliación contra el reporte de Exata: compara su Excel línea por línea (faltantes, sobrantes, duplicados y diferencias) con botones de solución",
+        "Avisos de inconsistencias con solución en un clic y guía de uso integrada, en una interfaz estilo vidrio con modo día, tarde y noche"
+      ],
+      "participation": "Desarrollo completo: análisis, backend en PHP 8.3 portable (sin instalación, se arranca con un .bat) con PDO Firebird, frontend SPA en JavaScript sin frameworks, integración con la API y puesta en producción.",
+      "demonstrates": "Que puedo resolver un problema real de negocio de punta a punta: la validación con Exata cuadró al 100 % (99.447 líneas de ventas y 3.829 de compras idénticas), ya van más de 105.000 registros enviados y el proceso pasó de manual a automático diario, sin intervención."
+    },
     "portfolio": {
       "title": "Portafolio Personal",
       "description": "Diseño, dirección y desarrollo propio: portafolio responsive con presentación, habilidades, proyectos y contacto, construido para aprender a llevar una idea hasta una aplicación lista para producción.",

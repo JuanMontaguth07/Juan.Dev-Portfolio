@@ -93,10 +93,10 @@ export default async function ProjectDetailPage(
           <ProjectStatusBadge status={project.status}>
             {hasCustomStatus ? t(`${key}.status`) : undefined}
           </ProjectStatusBadge>
-          {project.personal && (
+          {(project.personal || project.company) && (
             <span className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-black/5 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-slate-600 uppercase dark:border-white/10 dark:bg-white/5 dark:text-zinc-300">
               <Lock className="h-3 w-3" />
-              {tProjects("personalBadge")}
+              {tProjects(project.company ? "companyBadge" : "personalBadge")}
             </span>
           )}
         </div>
@@ -173,7 +173,7 @@ export default async function ProjectDetailPage(
         </Reveal>
       )}
 
-      {project.personal && !project.links && (
+      {(project.personal || project.company) && !project.links && (
         <Reveal delay={0.28} className="mt-12">
           <div
             className={cn(
@@ -182,7 +182,9 @@ export default async function ProjectDetailPage(
             )}
           >
             <Lock className="mt-0.5 h-4 w-4 shrink-0 text-slate-400 dark:text-zinc-500" />
-            <p>{tProjects("personalNote")}</p>
+            <p>
+              {tProjects(project.company ? "companyNote" : "personalNote")}
+            </p>
           </div>
         </Reveal>
       )}

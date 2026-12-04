@@ -57,10 +57,10 @@ export function ProjectCard({ project }: { project: Project }) {
           </h3>
           <div className="flex shrink-0 flex-col items-end gap-1.5">
             <ProjectStatusBadge status={project.status} />
-            {project.personal && (
+            {(project.personal || project.company) && (
               <span className="inline-flex items-center gap-1 rounded-full border border-black/10 bg-black/5 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-slate-600 uppercase dark:border-white/10 dark:bg-white/5 dark:text-zinc-300">
                 <Lock className="h-3 w-3" />
-                {t("personalBadge")}
+                {t(project.company ? "companyBadge" : "personalBadge")}
               </span>
             )}
           </div>

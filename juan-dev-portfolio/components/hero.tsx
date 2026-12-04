@@ -41,7 +41,7 @@ export function Hero() {
               {t("ctaProjects")}
             </a>
             <a
-              href="/cv.pdf"
+              href={t("cvFile")}
               download
               className="flex items-center gap-2 rounded-full border border-black/15 px-6 py-3 text-sm font-semibold text-slate-700 transition-colors hover:bg-black/5 dark:border-white/15 dark:text-zinc-200 dark:hover:bg-white/5"
             >

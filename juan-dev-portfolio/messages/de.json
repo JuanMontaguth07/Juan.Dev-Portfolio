@@ -79,6 +79,7 @@
     "description": "Ich baue Webanwendungen und Verwaltungssysteme mit JavaScript, TypeScript, Next.js und Datenbanken und arbeite mit KI-Agenten, um aus einer Idee schneller etwas zu machen, das funktioniert. Ich studiere Software-Analyse und -Entwicklung am SENA und lerne, indem ich echte Projekte baue.",
     "ctaProjects": "Meine Projekte ansehen",
     "ctaCv": "Lebenslauf herunterladen",
+    "cvFile": "/cv-de.pdf",
     "ctaEmailLabel": "E-Mail senden",
     "availableFreelance": "Verfügbar für Freelance-Projekte",
     "workingContract": "Derzeit unter Vertrag tätig",
@@ -292,6 +293,8 @@
     "noResults": "In dieser Kategorie habe ich noch kein veröffentlichtes Projekt.",
     "personalBadge": "Persönliches Projekt",
     "personalNote": "Das ist ein persönliches Projekt für den eigenen Gebrauch, nicht gedacht, um als kommerzielles Produkt gezeigt zu werden — deshalb gibt es keine Links zu Repository oder öffentlicher Demo.",
+    "companyBadge": "Privates Projekt · Unternehmen",
+    "companyNote": "Interne Software für ein Unternehmen: Code und Daten sind vertraulich, daher gibt es kein öffentliches Repository und keine Demo.",
     "status": {
       "mvp": "MVP",
       "finished": "Fertig",
@@ -300,6 +303,22 @@
     }
   },
   "ProjectData": {
+    "chevronExata": {
+      "title": "Chevron-Integration · Exata-Berichte",
+      "description": "Interne Web-App für D.L.O. SAS, einen Schmierstoffhändler, die Verkäufe, Einkäufe und Bestand aus dem ERP ausliest, in das von der Plattform Exata (Chevron-Integration) verlangte Format umwandelt und über deren REST-API sendet, mit Validierung, automatischer Fehlerkorrektur und täglichem automatischem Versand.",
+      "tagline": "Vom manuellen Bericht zur täglichen automatischen Integration, zu 100 % mit Exata abgeglichen.",
+      "status": "Fertig · In Produktion",
+      "whatIBuilt": [
+        "Dashboard mit Login über die API-Zugangsdaten, verschlüsselter Sitzung (AES-256-GCM) und ohne das Passwort je auf der Festplatte zu speichern",
+        "Dateierzeugung aus dem ERP (TNS auf Firebird) mit Live-Fortschritt (NDJSON-Streaming) und einer Rechnungsnummerierung, die sich nie wiederholt",
+        "Stapelversand mit Wiederholungen und Fortsetzung: Bei einer Unterbrechung macht er dort weiter, wo er war, und korrigiert Datenfehler selbst anhand der API-Antwort",
+        "Täglicher automatischer Versand zu einer einstellbaren Uhrzeit, mit einem 7-Tage-Fenster, das fehlgeschlagene Sendungen nachholt und verspätet erfasste Belege erkennt",
+        "Abgleich mit dem Exata-Bericht: lädt dessen Excel und vergleicht Zeile für Zeile (fehlend, überzählig, doppelt, abweichend) mit Lösungs-Buttons",
+        "Hinweise auf Inkonsistenzen mit Ein-Klick-Lösung und integrierter Anleitung, in einer Glas-Oberfläche mit Tag-, Abend- und Nachtmodus"
+      ],
+      "participation": "Komplette Entwicklung: Analyse, portables PHP-8.3-Backend (ohne Installation, per .bat gestartet) mit PDO Firebird, SPA-Frontend in JavaScript ohne Frameworks, API-Integration und Inbetriebnahme.",
+      "demonstrates": "Dass ich ein echtes Geschäftsproblem von Anfang bis Ende lösen kann: Der Abgleich mit Exata stimmte zu 100 % (99.447 Verkaufs- und 3.829 Einkaufszeilen identisch), über 105.000 Datensätze wurden gesendet, und der Prozess wurde von manuell auf täglich automatisch umgestellt, ohne Eingriff."
+    },
     "portfolio": {
       "title": "Persönliches Portfolio",
       "description": "Eigenes Design, eigene Leitung und Entwicklung: ein responsives Portfolio mit Vorstellung, Fähigkeiten, Projekten und Kontakt, gebaut, um zu lernen, wie man eine Idee bis zu einer produktionsreifen Anwendung bringt.",

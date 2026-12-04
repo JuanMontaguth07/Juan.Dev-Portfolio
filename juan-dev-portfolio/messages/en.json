@@ -79,6 +79,7 @@
     "description": "I build web applications and management systems with JavaScript, TypeScript, Next.js and databases, and I work with AI agents to turn an idea into something that works, faster. I'm studying Software Analysis and Development at SENA and learning by building real projects.",
     "ctaProjects": "View my projects",
     "ctaCv": "Download CV",
+    "cvFile": "/cv-en.pdf",
     "ctaEmailLabel": "Send email",
     "availableFreelance": "Available for freelance work",
     "workingContract": "Working under contract",
@@ -292,6 +293,8 @@
     "noResults": "I don't have a published project in this category yet.",
     "personalBadge": "Personal project",
     "personalNote": "This is a personal project for my own use, not something meant to be shown as a commercial product — that's why it has no repository or public demo links.",
+    "companyBadge": "Private project · Company",
+    "companyNote": "Internal software built for a company: the code and data are confidential, so there is no public repository or demo.",
     "status": {
       "mvp": "MVP",
       "finished": "Finished",
@@ -300,6 +303,22 @@
     }
   },
   "ProjectData": {
+    "chevronExata": {
+      "title": "Chevron Integration · Exata Reports",
+      "description": "Internal web app for D.L.O. SAS, a lubricants distributor, that pulls sales, purchases and inventory from the ERP, converts them into the format required by the Exata platform (Chevron integration) and sends them through its REST API, with validation, automatic error correction and an automatic daily upload.",
+      "tagline": "From a manual report to an automatic daily integration, 100% reconciled with Exata.",
+      "status": "Finished · In production",
+      "whatIBuilt": [
+        "Dashboard with login using the API credentials, an encrypted session (AES-256-GCM) and the password never stored on disk",
+        "File generation from the ERP (TNS on Firebird) with live progress (NDJSON streaming) and invoice numbering that never repeats",
+        "Batch uploads with retries and resume: if interrupted it picks up where it left off, and it fixes data errors on its own based on the API response",
+        "Automatic daily upload at a configurable time, with a 7-day window that recovers failed uploads and catches documents entered late in the ERP",
+        "Reconciliation against Exata's report: loads its Excel and compares it line by line (missing, extra, duplicated and mismatched) with fix buttons",
+        "Inconsistency alerts with one-click fixes and a built-in user guide, in a glassmorphism interface with day, evening and night modes"
+      ],
+      "participation": "Full development: analysis, a portable PHP 8.3 backend (no install, started from a .bat) with PDO Firebird, a framework-free JavaScript SPA frontend, the API integration and the production rollout.",
+      "demonstrates": "That I can solve a real business problem end to end: reconciliation with Exata matched 100% (99,447 sales lines and 3,829 purchase lines identical), more than 105,000 records have been sent, and the process went from manual to an automatic daily run with no intervention."
+    },
     "portfolio": {
       "title": "Personal Portfolio",
       "description": "Own design, direction and development: a responsive portfolio with an about section, skills, projects and contact, built to learn how to take an idea all the way to a production-ready app.",
