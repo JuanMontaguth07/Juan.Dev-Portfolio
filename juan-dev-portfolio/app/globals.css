@@ -228,7 +228,11 @@ html {
 
 /* Fade the background canvas in once it starts drawing. */
 .galaxy-canvas {
-  animation: canvas-in 1s ease 1.2s both;
+  opacity: 0;
+}
+
+.galaxy-canvas[data-drawing] {
+  animation: canvas-in 1s ease both;
 }
 
 @keyframes canvas-in {

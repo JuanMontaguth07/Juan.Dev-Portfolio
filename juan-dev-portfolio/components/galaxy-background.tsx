@@ -616,10 +616,15 @@ export function GalaxyBackground() {
     let width = 0;
     let height = 0;
     // Phones get a lighter scene: the sky is soft anyway, so full-density
-    // pixels, 60fps and the full particle count are wasted main-thread time.
+    // pixels and the full particle count are wasted main-thread time.
     const isSmall = window.matchMedia("(max-width: 767px)").matches;
     const dpr = isSmall ? 1 : Math.min(window.devicePixelRatio || 1, 2);
-    const minFrameGap = isSmall ? 33 : 0;
+    // ~30fps: measured, drawing at full rate cost the projects section about a
+    // third of its frame rate. 30ms rather than 33 so timer jitter doesn't skip
+    // an extra screen refresh.
+    const minFrameGap = 30;
+    // Speeds are tuned per 60fps frame; phones keep their calmer half speed.
+    const motionStep = isSmall ? 1 : 2;
     let lastFrameAt = 0;
     let stars: Star[] = [];
     let dust: Dust[] = [];
@@ -937,7 +942,7 @@ export function GalaxyBackground() {
       ctx!.restore();
 
       if (!p.moon) return;
-      if (!reduceMotion) p.moonPhase += 0.0035;
+      if (!reduceMotion) p.moonPhase += 0.0035 * motionStep;
 
       // The moon travels an ellipse in the ring's plane; its far half of the
       // orbit passes behind the planet, so it's hidden there.
@@ -1025,7 +1030,7 @@ export function GalaxyBackground() {
     }
 
     function drawGalaxy(g: DistantGalaxy) {
-      if (!reduceMotion) g.rotation += g.rotationSpeed;
+      if (!reduceMotion) g.rotation += g.rotationSpeed * motionStep;
 
       ctx!.save();
       ctx!.translate(g.x, g.y);
@@ -1274,18 +1279,18 @@ export function GalaxyBackground() {
       }
 
       AURORA_BANDS.forEach((band, i) => {
-        if (!reduceMotion) auroraPhases[i] += band.speed * 16;
+        if (!reduceMotion) auroraPhases[i] += band.speed * 16 * motionStep;
         drawAurora(band, auroraPhases[i]);
       });
 
       for (const d of dust) {
-        d.twinklePhase += d.twinkleSpeed;
+        d.twinklePhase += d.twinkleSpeed * motionStep;
         const shimmer = (Math.sin(d.twinklePhase) + 1) / 2;
         const alpha = d.baseAlpha * (0.5 + shimmer * 0.5) * maxAlpha;
 
         if (!reduceMotion) {
-          d.x += d.driftX;
-          d.y += d.driftY;
+          d.x += d.driftX * motionStep;
+          d.y += d.driftY * motionStep;
           if (d.x < -5) d.x = width + 5;
           if (d.x > width + 5) d.x = -5;
           if (d.y < -5) d.y = height + 5;
@@ -1300,8 +1305,8 @@ export function GalaxyBackground() {
       }
 
       if (planet) {
-        planet.life += 1;
-        if (!reduceMotion) planet.x += planet.driftX;
+        planet.life += motionStep;
+        if (!reduceMotion) planet.x += planet.driftX * motionStep;
         if (planet.life >= planet.maxLife) {
           planet = null;
           lastPlanetAt = now;
@@ -1323,13 +1328,13 @@ export function GalaxyBackground() {
       }
 
       for (const star of stars) {
-        star.twinklePhase += star.twinkleSpeed;
+        star.twinklePhase += star.twinkleSpeed * motionStep;
         const twinkle = (Math.sin(star.twinklePhase) + 1) / 2;
         const alpha = star.baseAlpha * (0.35 + twinkle * 0.65) * maxAlpha;
 
         if (!reduceMotion) {
-          star.x += star.driftX;
-          star.y += star.driftY;
+          star.x += star.driftX * motionStep;
+          star.y += star.driftY * motionStep;
           if (star.x < -5) star.x = width + 5;
           if (star.x > width + 5) star.x = -5;
           if (star.y < -5) star.y = height + 5;
@@ -1400,29 +1405,29 @@ export function GalaxyBackground() {
 
         shootingStars = shootingStars.filter((s) => s.life < s.maxLife);
         for (const s of shootingStars) {
-          s.life += 1;
-          s.x += s.vx;
-          s.y += s.vy;
+          s.life = Math.min(s.maxLife, s.life + motionStep);
+          s.x += s.vx * motionStep;
+          s.y += s.vy * motionStep;
           drawComet(s);
         }
       }
     }
 
     function drawParadiseSky(now: number) {
-      if (!reduceMotion) sunRayPhase += 0.0006;
+      if (!reduceMotion) sunRayPhase += 0.0006 * motionStep;
       drawSun(sunRayPhase);
       drawLightShafts(now);
       drawRainbow(now);
       drawCloudShadows();
 
       for (const m of motes) {
-        m.twinklePhase += m.twinkleSpeed;
+        m.twinklePhase += m.twinkleSpeed * motionStep;
         const shimmer = (Math.sin(m.twinklePhase) + 1) / 2;
         const alpha = m.baseAlpha * (0.5 + shimmer * 0.5);
 
         if (!reduceMotion) {
-          m.x += m.driftX;
-          m.y += m.driftY;
+          m.x += m.driftX * motionStep;
+          m.y += m.driftY * motionStep;
           if (m.x < -5) m.x = width + 5;
           if (m.x > width + 5) m.x = -5;
           if (m.y < -5) m.y = height + 5;
@@ -1437,7 +1442,7 @@ export function GalaxyBackground() {
 
       for (const c of clouds) {
         if (!reduceMotion) {
-          c.x += c.speed;
+          c.x += c.speed * motionStep;
           if (c.x - c.anchorX > width + 60) c.x = -c.drawWidth + c.anchorX - 60;
         }
         drawCloud(c);
@@ -1446,9 +1451,9 @@ export function GalaxyBackground() {
       if (!reduceMotion) {
         birds = birds.filter((b) => b.life < b.maxLife);
         for (const b of birds) {
-          b.life += 1;
-          b.x += b.vx;
-          b.flapPhase += 0.16;
+          b.life = Math.min(b.maxLife, b.life + motionStep);
+          b.x += b.vx * motionStep;
+          b.flapPhase += 0.16 * motionStep;
         }
         if (now - lastBirds > nextBirdDelay) {
           lastBirds = now;
@@ -1464,7 +1469,7 @@ export function GalaxyBackground() {
     }
 
     function draw(now: number) {
-      if (minFrameGap && now - lastFrameAt < minFrameGap) {
+      if (now - lastFrameAt < minFrameGap) {
         frame = requestAnimationFrame(draw);
         return;
       }
@@ -1495,14 +1500,20 @@ export function GalaxyBackground() {
       }
     }
 
-    // The canvas is decorative, so it waits until the page has loaded and
-    // hydrated: drawing during load competed with the content for the main
-    // thread (and the intro splash hides the sky for the first moments anyway).
+    // The canvas is decorative, so it waits for the first idle moment after
+    // hydration instead of competing with the content for the main thread.
+    // data-drawing starts the CSS fade together with the first frame.
     let started = false;
-    const startTimer = window.setTimeout(() => {
+    const start = () => {
       started = true;
+      canvas.dataset.drawing = "";
       frame = requestAnimationFrame(draw);
-    }, 1200);
+    };
+    // Safari has no requestIdleCallback.
+    const hasIdle = "requestIdleCallback" in window;
+    const startHandle = hasIdle
+      ? window.requestIdleCallback(start, { timeout: 500 })
+      : setTimeout(start, 100);
 
     function handleVisibility() {
       if (!started) return;
@@ -1515,7 +1526,8 @@ export function GalaxyBackground() {
     document.addEventListener("visibilitychange", handleVisibility);
 
     return () => {
-      window.clearTimeout(startTimer);
+      if (hasIdle) window.cancelIdleCallback(startHandle as number);
+      else clearTimeout(startHandle);
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", handleVisibility);
