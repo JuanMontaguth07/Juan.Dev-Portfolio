@@ -72,12 +72,8 @@ export const privateKind = (p: Project) =>
           ? "personal"
           : null;
 
-/**
- * This portfolio site itself — the only project with real, measured
- * language stats (from its own source), so it's both the hero's featured
- * card and an entry in the filterable grid below.
- */
-export const featuredProject: Project = {
+/** This portfolio site itself. */
+const portfolio: Project = {
   slug: "portfolio",
   messageKey: "portfolio",
   href: "/projects/portfolio",
@@ -85,7 +81,7 @@ export const featuredProject: Project = {
   tags: ["Next.js", "Node.js", "HTML5", "CSS3", "Tailwind CSS", "JavaScript"],
   gradient: "from-cyan-400/50 via-indigo-500/30 to-slate-950",
   status: "finished",
-  image: "/images/projects/portfolio.png",
+  image: "/images/projects/portfolio-home.png",
   languages: [
     { name: "TypeScript", percent: 94.3, color: "#3178c6" },
     { name: "CSS", percent: 5.4, color: "#663399" },
@@ -249,13 +245,17 @@ const cucutaIntelligence: Project = {
   privateRepo: true,
 };
 
+/** Shown in the hero card; also an entry in the grid. */
+export const featuredProject = hardwareStore;
+
+/** The home page shows the first three. */
 export const projects: Project[] = [
-  featuredProject,
   hardwareStore,
   chevronExata,
   kovaStock,
   cucutaIntelligence,
   sayfer,
+  portfolio,
   weatherApp,
   personalFinance,
   legalResearch,

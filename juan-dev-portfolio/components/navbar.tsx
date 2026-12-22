@@ -124,7 +124,7 @@ export function Navbar() {
             // menu closed.
             className={cn(
               glassCard,
-              "absolute inset-x-0 top-full mt-2 overflow-hidden p-2 lg:hidden",
+              "absolute inset-x-0 top-full mt-2 overflow-hidden bg-white/95 p-2 lg:hidden dark:bg-slate-950/90",
             )}
           >
             <ul className="flex flex-col">

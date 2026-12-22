@@ -42,9 +42,6 @@ export function FeaturedProjectCard() {
             <div className="absolute inset-0 bg-linear-to-t from-black/50 via-transparent to-transparent" />
           </>
         )}
-        <span className="absolute top-4 left-4 flex h-9 w-9 items-center justify-center rounded-lg bg-black/40 text-sm font-bold text-white backdrop-blur-sm">
-          01
-        </span>
         {!featuredProject.image && (
           <span className="text-2xl font-semibold text-white/90 transition-transform duration-500 group-hover:scale-105">
             {title}
