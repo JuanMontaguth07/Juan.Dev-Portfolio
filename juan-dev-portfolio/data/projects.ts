@@ -78,7 +78,7 @@ const portfolio: Project = {
   messageKey: "portfolio",
   href: "/projects/portfolio",
   categories: ["web", "design", "fullstack"],
-  tags: ["Next.js", "Node.js", "HTML5", "CSS3", "Tailwind CSS", "JavaScript"],
+  tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
   gradient: "from-cyan-400/50 via-indigo-500/30 to-slate-950",
   status: "finished",
   image: "/images/projects/portfolio-home.png",
