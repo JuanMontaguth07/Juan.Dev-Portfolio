@@ -10,10 +10,10 @@ const STEPS = [
   "starting portfolio",
 ];
 const PROGRESS = [4, 38, 72, 100];
-const STEP_START = [300, 800, 1300];
-const STEP_DURATION = 450;
-const LEAVE_AT = 2150;
-const REMOVE_AT = 2750;
+const STEP_START = [100, 250, 400];
+const STEP_DURATION = 250;
+const LEAVE_AT = 700;
+const REMOVE_AT = 1300;
 
 type Phase = "playing" | "leaving" | "done";
 

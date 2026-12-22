@@ -34,16 +34,16 @@
         "description": "Web application to check weather conditions: dynamic data consumption and a clear interface, with a focus on user experience."
       },
       {
-        "period": "Since April 2026",
+        "period": "April 2026",
         "title": "Full-Stack Developer · Kova Studio",
-        "org": "Team of 3 · Sole developer",
+        "org": "Joint personal project · Sole developer",
         "description": "A hardware e-commerce store live in production: catalog, “Build your PC” configurator, cart, checkout and admin panel, built with Next.js, TypeScript and Supabase."
       },
       {
         "period": "Since July 2026",
         "title": "Full-Stack Developer · D.L.O. SAS",
-        "org": "First job · Lubricants distributor",
-        "description": "I built the Chevron · Exata Reports integration: it pulls sales, purchases and inventory from the ERP and uploads them automatically every day through a REST API, 100% reconciled with more than 105,000 records sent."
+        "org": "First formal job · Lubricants distributor",
+        "description": "I built the Chevron · Exata Reports integration: it pulls sales, purchases and inventory from the ERP and uploads them automatically every day through a REST API, 100% reconciled with more than 100,000 records sent."
       },
       {
         "period": "Since September 2026",
@@ -356,7 +356,7 @@
       "tagline": "From a manual report to an automatic daily integration, 100% reconciled with Exata.",
       "status": "Finished · In production",
       "whatIBuilt": [
-        "Dashboard with login using the API credentials, an encrypted session (AES-256-GCM) and the password never stored on disk",
+        "Dashboard with login and an encrypted session, with the password never stored on disk",
         "File generation from the ERP (TNS on Firebird) with live progress (NDJSON streaming) and invoice numbering that never repeats",
         "Batch uploads with retries and resume: if interrupted it picks up where it left off, and it fixes data errors on its own based on the API response",
         "Automatic daily upload at a configurable time, with a 7-day window that recovers failed uploads and catches documents entered late in the ERP",
@@ -364,7 +364,7 @@
         "Inconsistency alerts with one-click fixes and a built-in user guide, in a glassmorphism interface with day, evening and night modes"
       ],
       "participation": "Full development: analysis, a portable PHP 8.3 backend (no install, started from a .bat) with PDO Firebird, a framework-free JavaScript SPA frontend, the API integration and the production rollout.",
-      "demonstrates": "That I can solve a real business problem end to end: reconciliation with Exata matched 100% (99,447 sales lines and 3,829 purchase lines identical), more than 105,000 records have been sent, and the process went from manual to an automatic daily run with no intervention."
+      "demonstrates": "That I can solve a real business problem end to end: reconciliation with Exata matched 100% for sales and purchases, more than 100,000 records have been sent, and the process went from manual to an automatic daily run with no intervention."
     },
     "portfolio": {
       "title": "Personal Portfolio",

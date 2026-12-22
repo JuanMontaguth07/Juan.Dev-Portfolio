@@ -34,16 +34,16 @@
         "description": "Webanwendung zum Abrufen von Wetterdaten: dynamische Daten und eine klare Oberfläche mit Fokus auf die Nutzererfahrung."
       },
       {
-        "period": "Seit April 2026",
+        "period": "April 2026",
         "title": "Full-Stack-Entwickler · Kova Studio",
-        "org": "3er-Team · Alleiniger Entwickler",
+        "org": "Gemeinsames Privatprojekt · Alleiniger Entwickler",
         "description": "Ein Hardware-Onlineshop live in Produktion: Katalog, „Stell deinen PC zusammen“-Konfigurator, Warenkorb, Checkout und Admin-Bereich, gebaut mit Next.js, TypeScript und Supabase."
       },
       {
         "period": "Seit Juli 2026",
         "title": "Full-Stack-Entwickler · D.L.O. SAS",
-        "org": "Erste Anstellung · Schmierstoffhändler",
-        "description": "Ich habe die Integration Chevron · Exata-Berichte entwickelt: Sie liest Verkäufe, Einkäufe und Bestand aus dem ERP und sendet sie täglich automatisch über eine REST-API, zu 100 % abgeglichen und mit über 105.000 gesendeten Datensätzen."
+        "org": "Erste Festanstellung · Schmierstoffhändler",
+        "description": "Ich habe die Integration Chevron · Exata-Berichte entwickelt: Sie liest Verkäufe, Einkäufe und Bestand aus dem ERP und sendet sie täglich automatisch über eine REST-API, zu 100 % abgeglichen und mit über 100.000 gesendeten Datensätzen."
       },
       {
         "period": "Seit September 2026",
@@ -356,7 +356,7 @@
       "tagline": "Vom manuellen Bericht zur täglichen automatischen Integration, zu 100 % mit Exata abgeglichen.",
       "status": "Fertig · In Produktion",
       "whatIBuilt": [
-        "Dashboard mit Login über die API-Zugangsdaten, verschlüsselter Sitzung (AES-256-GCM) und ohne das Passwort je auf der Festplatte zu speichern",
+        "Dashboard mit Login und verschlüsselter Sitzung, ohne das Passwort je auf der Festplatte zu speichern",
         "Dateierzeugung aus dem ERP (TNS auf Firebird) mit Live-Fortschritt (NDJSON-Streaming) und einer Rechnungsnummerierung, die sich nie wiederholt",
         "Stapelversand mit Wiederholungen und Fortsetzung: Bei einer Unterbrechung macht er dort weiter, wo er war, und korrigiert Datenfehler selbst anhand der API-Antwort",
         "Täglicher automatischer Versand zu einer einstellbaren Uhrzeit, mit einem 7-Tage-Fenster, das fehlgeschlagene Sendungen nachholt und verspätet erfasste Belege erkennt",
@@ -364,7 +364,7 @@
         "Hinweise auf Inkonsistenzen mit Ein-Klick-Lösung und integrierter Anleitung, in einer Glas-Oberfläche mit Tag-, Abend- und Nachtmodus"
       ],
       "participation": "Komplette Entwicklung: Analyse, portables PHP-8.3-Backend (ohne Installation, per .bat gestartet) mit PDO Firebird, SPA-Frontend in JavaScript ohne Frameworks, API-Integration und Inbetriebnahme.",
-      "demonstrates": "Dass ich ein echtes Geschäftsproblem von Anfang bis Ende lösen kann: Der Abgleich mit Exata stimmte zu 100 % (99.447 Verkaufs- und 3.829 Einkaufszeilen identisch), über 105.000 Datensätze wurden gesendet, und der Prozess wurde von manuell auf täglich automatisch umgestellt, ohne Eingriff."
+      "demonstrates": "Dass ich ein echtes Geschäftsproblem von Anfang bis Ende lösen kann: Der Abgleich mit Exata stimmte bei Verkäufen und Einkäufen zu 100 %, über 100.000 Datensätze wurden gesendet, und der Prozess wurde von manuell auf täglich automatisch umgestellt, ohne Eingriff."
     },
     "portfolio": {
       "title": "Persönliches Portfolio",

@@ -34,16 +34,16 @@
         "description": "Aplicación web para consultar las condiciones climáticas: consumo de datos dinámicos y una interfaz clara, con enfoque en la experiencia de usuario."
       },
       {
-        "period": "Desde abril 2026",
+        "period": "Abril 2026",
         "title": "Desarrollador Full Stack · Kova Studio",
-        "org": "Equipo de 3 · Desarrollo propio",
+        "org": "Proyecto personal en conjunto · Desarrollo propio",
         "description": "E-commerce de hardware en producción: catálogo, configurador «Arma tu PC», carrito, checkout y panel de administración, con Next.js, TypeScript y Supabase."
       },
       {
         "period": "Desde julio 2026",
         "title": "Desarrollador Full Stack · D.L.O. SAS",
-        "org": "Primer empleo · Distribuidor de lubricantes",
-        "description": "Desarrollé la integración Chevron · Reportes Exata: extrae ventas, compras e inventario del ERP y los envía a diario de forma automática por API REST, validada al 100 % y con más de 105.000 registros enviados."
+        "org": "Primer empleo formal · Distribuidor de lubricantes",
+        "description": "Desarrollé la integración Chevron · Reportes Exata: extrae ventas, compras e inventario del ERP y los envía a diario de forma automática por API REST, validada al 100 % y con más de 100.000 registros enviados."
       },
       {
         "period": "Desde septiembre 2026",
@@ -356,7 +356,7 @@
       "tagline": "De un reporte manual a una integración automática diaria, validada al 100 % con Exata.",
       "status": "Terminado · En producción",
       "whatIBuilt": [
-        "Panel con inicio de sesión usando las credenciales de la API, con sesión cifrada (AES-256-GCM) y sin guardar la contraseña en disco",
+        "Panel con inicio de sesión y sesión cifrada, sin guardar la contraseña en disco",
         "Generación de archivos desde el ERP (TNS sobre Firebird) con progreso en vivo (streaming NDJSON) y numeración de facturas que nunca se repite",
         "Envío por lotes con reintentos y continuidad: si se corta, sigue donde iba, y corrige solo los errores de datos según la respuesta de la API",
         "Envío diario automático a una hora configurable, con una ventana de 7 días que recupera los envíos fallidos y detecta documentos registrados tarde",
@@ -364,7 +364,7 @@
         "Avisos de inconsistencias con solución en un clic y guía de uso integrada, en una interfaz estilo vidrio con modo día, tarde y noche"
       ],
       "participation": "Desarrollo completo: análisis, backend en PHP 8.3 portable (sin instalación, se arranca con un .bat) con PDO Firebird, frontend SPA en JavaScript sin frameworks, integración con la API y puesta en producción.",
-      "demonstrates": "Que puedo resolver un problema real de negocio de punta a punta: la validación con Exata cuadró al 100 % (99.447 líneas de ventas y 3.829 de compras idénticas), ya van más de 105.000 registros enviados y el proceso pasó de manual a automático diario, sin intervención."
+      "demonstrates": "Que puedo resolver un problema real de negocio de punta a punta: la validación con Exata cuadró al 100 % en ventas y compras, ya van más de 100.000 registros enviados y el proceso pasó de manual a automático diario, sin intervención."
     },
     "portfolio": {
       "title": "Portafolio Personal",
