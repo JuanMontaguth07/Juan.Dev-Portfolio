@@ -52,20 +52,18 @@ export function ProjectCard({ project }: { project: Project }) {
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-start justify-between gap-2">
-          <h3 className="text-base font-semibold text-slate-900 dark:text-white">
-            {title}
-          </h3>
-          <div className="flex shrink-0 flex-col items-end gap-1.5">
-            <ProjectStatusBadge status={project.status} />
-            {kind && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-black/10 bg-black/5 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-slate-600 uppercase dark:border-white/10 dark:bg-white/5 dark:text-zinc-300">
-                <Lock className="h-3 w-3" />
-                {t(`${kind}Badge`)}
-              </span>
-            )}
-          </div>
+        <div className="flex flex-wrap gap-1.5">
+          <ProjectStatusBadge status={project.status} />
+          {kind && (
+            <span className="inline-flex items-center gap-1 rounded-full border border-black/10 bg-black/5 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-slate-600 uppercase dark:border-white/10 dark:bg-white/5 dark:text-zinc-300">
+              <Lock className="h-3 w-3" />
+              {t(`${kind}Badge`)}
+            </span>
+          )}
         </div>
+        <h3 className="mt-3 text-base font-semibold text-slate-900 dark:text-white">
+          {title}
+        </h3>
         <p className="mt-2 flex-1 text-sm text-slate-600 dark:text-zinc-400">
           {description}
         </p>

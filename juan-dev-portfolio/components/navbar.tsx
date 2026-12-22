@@ -57,7 +57,7 @@ export function Navbar() {
             </span>
           </Link>
 
-          <ul className="hidden items-center gap-8 md:flex">
+          <ul className="hidden items-center gap-8 lg:flex">
             {NAV_ITEMS.map((item) => (
               <li key={item}>
                 <Link
@@ -99,7 +99,7 @@ export function Navbar() {
               onClick={() => setMobileOpen((open) => !open)}
               aria-label={mobileOpen ? t("closeMenu") : t("openMenu")}
               aria-expanded={mobileOpen}
-              className={cn(socialLinkClasses, "md:hidden")}
+              className={cn(socialLinkClasses, "lg:hidden")}
             >
               {mobileOpen ? (
                 <X className="h-4 w-4" />
@@ -124,7 +124,7 @@ export function Navbar() {
             // menu closed.
             className={cn(
               glassCard,
-              "absolute inset-x-0 top-full mt-2 overflow-hidden p-2 md:hidden",
+              "absolute inset-x-0 top-full mt-2 overflow-hidden p-2 lg:hidden",
             )}
           >
             <ul className="flex flex-col">

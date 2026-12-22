@@ -240,11 +240,7 @@ html {
   }
 }
 
-/* Intro splash + route loaders (components/intro-loader.tsx, code-loader.tsx) */
-html[data-intro-seen] .intro-overlay {
-  display: none;
-}
-
+/* Route loader (components/code-loader.tsx) */
 .intro-caret {
   animation: caret-blink 1s steps(1) infinite;
 }
