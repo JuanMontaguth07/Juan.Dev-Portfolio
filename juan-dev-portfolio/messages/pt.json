@@ -44,6 +44,18 @@
         "title": "Desenvolvedor Full Stack · D.L.O. SAS",
         "org": "Primeiro emprego · Distribuidora de lubrificantes",
         "description": "Desenvolvi a integração Chevron · Relatórios Exata: extrai vendas, compras e estoque do ERP e envia automaticamente todos os dias por API REST, conciliada 100 % e com mais de 105.000 registros enviados."
+      },
+      {
+        "period": "Desde setembro de 2026",
+        "title": "Desenvolvedor Full Stack · Kova Stock",
+        "org": "Produto próprio · Licenciado",
+        "description": "Sistema de estoque para depósitos que funciona em rede local sem internet e se conecta ao PDV do negócio: kardex imutável, alertas de estoque, relatórios e um instalador em C# que deixa tudo pronto em um passo."
+      },
+      {
+        "period": "Desde dezembro de 2026",
+        "title": "Desenvolvedor · Cúcuta Intelligence",
+        "org": "Projeto cívico em equipe",
+        "description": "Observatório cidadão cujo primeiro produto, o Cúcuta Sin Huecos, é um PWA para reportar danos nas vias. Trabalho com tarefas no Linear, meu próprio fork e pull requests com revisão de código."
       }
     ],
     "languages": [
@@ -303,6 +315,8 @@
     "companyNote": "Software interno desenvolvido para uma empresa: o código e os dados são confidenciais, por isso não há repositório nem demo pública.",
     "productBadge": "Produto próprio · Código privado",
     "productNote": "Software comercial que distribuo com licença para cada negócio: o código é privado, por isso não há repositório nem demo pública.",
+    "privateRepoBadge": "Repositório privado",
+    "privateRepoNote": "O repositório do projeto é privado enquanto a equipe define a licença, por isso ainda não há código nem demo pública.",
     "status": {
       "mvp": "MVP",
       "finished": "Concluído",
@@ -311,6 +325,14 @@
     }
   },
   "ProjectData": {
+    "cucutaIntelligence": {
+      "title": "Cúcuta Intelligence — Cúcuta Sin Huecos",
+      "description": "Observatório cidadão independente, gratuito, apartidário e local-first para Cúcuta. Seu primeiro produto é o Cúcuta Sin Huecos (“Cúcuta sem buracos”), um PWA para reportar danos nas vias e acompanhá-los.",
+      "tagline": "Um projeto cívico em equipe, construído com um fluxo de trabalho profissional.",
+      "status": "Em desenvolvimento · MVP",
+      "participation": "Faço parte da equipe de desenvolvimento e trabalho como numa empresa: pego tarefas no Linear, desenvolvo no meu próprio fork e abro pull requests que passam por uma revisão com nota antes de serem integrados. O MVP é construído com AI-DLC, com agentes de IA no Claude Code para construir e revisar, e verificações automáticas antes de cada PR.",
+      "demonstrates": "Que sei trabalhar em equipe com um fluxo profissional: tarefas e status no Linear, forks e pull requests no GitHub, revisão de código, decisões de arquitetura documentadas (ADR) e uso da IA com regras claras."
+    },
     "kovaStock": {
       "title": "Kova Stock — Estoque para depósitos",
       "description": "Sistema de estoque web para pequenos negócios que funciona na rede local do depósito, sem depender da internet, e se conecta ao sistema de caixa (PDV) que o negócio já usa.",

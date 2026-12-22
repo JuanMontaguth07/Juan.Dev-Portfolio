@@ -56,11 +56,21 @@ export type Project = {
    * shown with an "own product · private code" badge and no repo or demo.
    */
   product?: boolean;
+  /** A team project whose repository is private (license still undecided): no code or demo yet. */
+  privateRepo?: boolean;
 };
 
 /** Which private badge/note a project gets (a Projects message-key prefix), if any. */
 export const privateKind = (p: Project) =>
-  p.company ? "company" : p.product ? "product" : p.personal ? "personal" : null;
+  p.company
+    ? "company"
+    : p.product
+      ? "product"
+      : p.privateRepo
+        ? "privateRepo"
+        : p.personal
+          ? "personal"
+          : null;
 
 /**
  * This portfolio site itself — the only project with real, measured
@@ -226,11 +236,25 @@ const kovaStock: Project = {
   product: true,
 };
 
+/** Civic observatory; team project with a private repo until the license is decided. */
+const cucutaIntelligence: Project = {
+  slug: "cucuta-intelligence",
+  messageKey: "cucutaIntelligence",
+  href: "/projects/cucuta-intelligence",
+  categories: ["web"],
+  tags: ["PWA", "Python", "Linear", "GitHub", "Claude Code"],
+  gradient: "from-orange-500/45 via-amber-500/25 to-slate-950",
+  status: "inDevelopment",
+  collaboration: "team",
+  privateRepo: true,
+};
+
 export const projects: Project[] = [
   featuredProject,
   hardwareStore,
   chevronExata,
   kovaStock,
+  cucutaIntelligence,
   sayfer,
   weatherApp,
   personalFinance,

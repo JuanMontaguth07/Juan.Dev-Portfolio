@@ -44,6 +44,18 @@
         "title": "Full-Stack Developer · D.L.O. SAS",
         "org": "First job · Lubricants distributor",
         "description": "I built the Chevron · Exata Reports integration: it pulls sales, purchases and inventory from the ERP and uploads them automatically every day through a REST API, 100% reconciled with more than 105,000 records sent."
+      },
+      {
+        "period": "Since September 2026",
+        "title": "Full-Stack Developer · Kova Stock",
+        "org": "Own product · Licensed",
+        "description": "Warehouse inventory system that runs on the local network without internet and connects to the business's POS: immutable stock ledger, stock alerts, reports and a C# installer that sets it up in one step."
+      },
+      {
+        "period": "Since December 2026",
+        "title": "Developer · Cúcuta Intelligence",
+        "org": "Civic team project",
+        "description": "Civic observatory whose first product, Cúcuta Sin Huecos, is a PWA to report road damage. I work with tasks in Linear, my own fork and pull requests with code review."
       }
     ],
     "languages": [
@@ -303,6 +315,8 @@
     "companyNote": "Internal software built for a company: the code and data are confidential, so there is no public repository or demo.",
     "productBadge": "Own product · Private code",
     "productNote": "Commercial software I license to each business: the code is private, so there is no public repository or demo.",
+    "privateRepoBadge": "Private repository",
+    "privateRepoNote": "The project's repository is private while the team decides on a license, so there is no public code or demo yet.",
     "status": {
       "mvp": "MVP",
       "finished": "Finished",
@@ -311,6 +325,14 @@
     }
   },
   "ProjectData": {
+    "cucutaIntelligence": {
+      "title": "Cúcuta Intelligence — Cúcuta Sin Huecos",
+      "description": "Independent, free, nonpartisan and local-first civic observatory for Cúcuta. Its first product is Cúcuta Sin Huecos (“Pothole-free Cúcuta”), a PWA to report road damage and track it.",
+      "tagline": "A civic team project, built with a professional workflow.",
+      "status": "In development · MVP",
+      "participation": "I'm part of the development team and work the way a company does: I take tasks in Linear, develop in my own fork and open pull requests that go through a scored review before they are merged. The MVP is built with AI-DLC, using AI agents in Claude Code to build and review, plus automated checks that run before every PR.",
+      "demonstrates": "That I can work in a team with a professional workflow: tasks and states in Linear, forks and pull requests on GitHub, code review, documented architecture decisions (ADRs) and AI used under clear rules."
+    },
     "kovaStock": {
       "title": "Kova Stock — Warehouse inventory",
       "description": "Web inventory system for small businesses that runs on the warehouse's local network, without depending on the internet, and connects to the point-of-sale (POS) system the business already uses.",
